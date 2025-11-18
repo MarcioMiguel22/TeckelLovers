@@ -1,0 +1,113 @@
+.about {
+  padding: 5rem 0;
+  background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+}
+
+.about h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #6366f1;
+  margin-bottom: 3rem;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-text p {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+  color: #1f2937;
+  line-height: 1.8;
+}
+
+.teckel-facts {
+  list-style: none;
+  margin-top: 2rem;
+  padding: 0;
+}
+
+.teckel-facts li {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-size: 1.1rem;
+  transition: transform 0.3s;
+}
+
+.teckel-facts li:hover {
+  transform: translateX(10px);
+}
+
+.about-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-image img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 3rem 0;
+  }
+
+  .about h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    padding: 0 1rem;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+
+  .about-text p {
+    font-size: 1rem;
+  }
+
+  .teckel-facts {
+    margin-top: 1.5rem;
+  }
+
+  .teckel-facts li {
+    font-size: 1rem;
+    padding: 0.8rem;
+  }
+
+  .about-image img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about h2 {
+    font-size: 1.6rem;
+  }
+
+  .about-image img {
+    height: 250px;
+  }
+
+  .teckel-facts li {
+    font-size: 0.9rem;
+  }
+}
