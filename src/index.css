@@ -1,16 +1,138 @@
+/* ===========================================================
+   TeckelLovers — Tokens de design e estilos globais
+   =========================================================== */
+:root {
+  /* Cores da marca */
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
+  --secondary: #ec4899;
+  --secondary-dark: #db2777;
+  --accent: #8b5cf6;
+
+  /* Neutros e fundos */
+  --bg: #ffffff;
+  --bg-soft: #faf5ff;
+  --bg-softer: #f3e8ff;
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --border: #e9d5ff;
+
+  /* Gradientes */
+  --gradient: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+  --gradient-purple: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+  --gradient-soft: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(99, 102, 241, 0.08);
+  --shadow: 0 8px 30px rgba(99, 102, 241, 0.12);
+  --shadow-lg: 0 20px 50px rgba(99, 102, 241, 0.22);
+
+  /* Raios e medidas */
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 50px;
+  --container: 1200px;
+  --header-h: 70px;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+}
+
 body {
   margin: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-html {
-  scroll-behavior: smooth;
+h1, h2, h3, h4 {
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Container reutilizável */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Título de secção com sublinhado decorativo */
+.section-title {
+  text-align: center;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin: 0.85rem auto 0;
+  border-radius: 4px;
+  background: var(--gradient);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 640px;
+  margin: 0 auto 3rem;
+}
+
+/* ===== Animações de revelação ao fazer scroll ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Acessibilidade: foco visível e consistente */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
