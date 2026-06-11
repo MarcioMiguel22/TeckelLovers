@@ -4,10 +4,10 @@ Website dedicado aos amantes de Teckels (Dachshunds), criado com React, TypeScri
 
 ## Tecnologias Utilizadas
 
-- **React 18** - Biblioteca JavaScript para interfaces
+- **React 19** - Biblioteca JavaScript para interfaces
 - **TypeScript** - Superset do JavaScript com tipagem estática
 - **Vite** - Build tool rápido e moderno
-- **CSS3** - Estilização com animações e transições
+- **CSS3** - Tokens de design (CSS variables), animações e transições
 
 ## Estrutura do Projeto
 
@@ -15,14 +15,21 @@ Website dedicado aos amantes de Teckels (Dachshunds), criado com React, TypeScri
 TeckelLovers/
 ├── src/
 │   ├── components/
-│   │   ├── Header.tsx/css      # Navegação principal
-│   │   ├── Hero.tsx/css        # Seção hero
-│   │   ├── About.tsx/css       # Sobre os Teckels
-│   │   ├── Gallery.tsx/css     # Galeria de imagens
+│   │   ├── Header.tsx/css      # Navegação fixa, sticky e com secção ativa
+│   │   ├── Hero.tsx/css        # Secção principal com imagem e CTAs
+│   │   ├── About.tsx/css       # Sobre os Teckels + faixa de estatísticas
+│   │   ├── TeckelTypes.tsx/css # Tipos de pelagem, tamanhos e cores
+│   │   ├── Gallery.tsx/css     # Galeria com lightbox
+│   │   ├── Faq.tsx/css         # Perguntas frequentes (acordeão)
 │   │   ├── Contact.tsx/css     # Formulário de contacto
-│   │   └── Footer.tsx/css      # Rodapé
+│   │   ├── Footer.tsx/css      # Rodapé com ligações e redes sociais
+│   │   ├── BackToTop.tsx/css   # Botão flutuante "voltar ao topo"
+│   │   └── Reveal.tsx          # Animação de revelação ao fazer scroll
+│   ├── hooks/
+│   │   └── useScrollReveal.ts  # Hook com IntersectionObserver
 │   ├── App.tsx                 # Componente principal
-│   ├── App.css                 # Estilos globais
+│   ├── App.css                 # Estilos da app
+│   ├── index.css               # Tokens de design e estilos globais
 │   └── main.tsx                # Ponto de entrada
 ├── index.html
 ├── package.json
@@ -61,18 +68,24 @@ npm run preview
 ## Funcionalidades
 
 - ✅ Design responsivo para mobile e desktop
-- ✅ Navegação suave entre seções
-- ✅ Animações CSS
-- ✅ Formulário de contacto interativo
-- ✅ Galeria de diferentes tipos de Teckels
-- ✅ Interface moderna e atraente
+- ✅ Sistema de design com tokens (CSS variables) e tipografia Google Fonts
+- ✅ Cabeçalho fixo que se torna sólido ao fazer scroll + destaque da secção ativa
+- ✅ Animações de revelação ao fazer scroll (IntersectionObserver)
+- ✅ Galeria com lightbox (clica para ampliar, fecha com Esc)
+- ✅ Secção de Perguntas Frequentes em acordeão
+- ✅ Formulário de contacto com confirmação inline
+- ✅ Botão flutuante "voltar ao topo"
+- ✅ Acessibilidade: foco visível, `aria-*` e suporte a `prefers-reduced-motion`
+- ✅ SEO: meta tags, Open Graph e favicon
 
 ## Seções
 
-1. **Hero** - Introdução com chamada à ação
-2. **Sobre** - Informações sobre a raça Teckel
-3. **Galeria** - Diferentes tipos de Teckels
-4. **Contacto** - Formulário para partilhar histórias
+1. **Hero** - Introdução com imagem de fundo e chamadas à ação
+2. **Sobre** - Informações sobre a raça Teckel + estatísticas
+3. **Tipos** - Pelagem, tamanhos e cores
+4. **Galeria** - Fotos com lightbox
+5. **FAQ** - Perguntas frequentes
+6. **Contacto** - Formulário para partilhar histórias
 
 ## Personalização
 
